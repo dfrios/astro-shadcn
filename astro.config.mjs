@@ -10,6 +10,17 @@ import sitemap from '@astrojs/sitemap';
 // https://jsr.io/@jonasgeiler/astro-show-tailwindcss-breakpoint
 // import showTailwindCSSBreakpoint from "astro-show-tailwindcss-breakpoint";
 
+/** @type {import('astro').AstroIntegration} */
+const devOnlyRoutes = {
+  name: 'dev-only-routes',
+  hooks: {
+    'astro:config:setup': ({ injectRoute, command }) => {
+      if (command !== 'dev') return;
+      injectRoute({ pattern: '/test', entrypoint: './src/dev/test.astro' });
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   experimental: {
@@ -20,6 +31,7 @@ export default defineConfig({
   // security: { csp: true },
 
   integrations: [
+    devOnlyRoutes,
     react({
       experimentalReactChildren: true,
     }),
