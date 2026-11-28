@@ -13,13 +13,13 @@
     "lh-built": "lighthouse http://localhost:4322 --view --output html --output-path ./tests/lighthouse-built.html"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.4",
-    "@astrojs/sitemap": "3.7.4",
-    "@astrojs/ts-plugin": "^1.10.12",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/ts-plugin": "1.11.0",
     "@base-ui/react": "^1.9.0",
     "@mosketerosgroup/mosketeros-ui": "^1.4.2",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "7.4.7",
+    "astro": "7.4.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.562.0",
