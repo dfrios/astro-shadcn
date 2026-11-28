@@ -1,5 +1,6 @@
 ---
-import type { Langs } from '@interfaces/lang';
+import type { Langs, Lang } from '@interfaces/lang';
+import type { MenuID, MenuItem, SubmenuItem } from '@interfaces/menu';
 
 import { Font } from 'astro:assets';
 
@@ -7,7 +8,8 @@ import '@/styles/global.css';
 
 import packageJson from '../../package.json';
 import labelGeneral from '@lang/general.json';
-import availableLangs from '@data/langs.json';
+import availableLangsJson from '@data/langs.json';
+import menuJson from '@data/menu.json';
 
 import MetaPixelHead from '@components/base/MetaPixelHead.astro';
 import MetaPixelBody from '@components/base/MetaPixelBody.astro';
@@ -21,14 +23,30 @@ interface Props {
   description: string;
   opengraphImage: string;
   pathname: string;
+  currentMenu: MenuID;
 }
 
-const { lang, title, description, opengraphImage, pathname } = Astro.props;
+const { lang, title, description, opengraphImage, currentMenu } = Astro.props;
+
+const availableLangs = availableLangsJson as Array<Lang>;
+
+const menu = menuJson as Array<MenuItem>;
+let currentMenuItem: Array<MenuItem> | Array<SubmenuItem>;
+currentMenuItem = menu.filter((menuItem) => menuItem.id === currentMenu);
+
+if (currentMenuItem.length === 0) {
+  menu.map((item) => {
+    if (item.submenus && currentMenuItem.length === 0) {
+      currentMenuItem = item.submenus.filter((submenu) => submenu.id === currentMenu);
+    }
+  });
+}
+
+const appVersion = packageJson.version;
 
 const currentDate = new Date();
 currentDate.setMinutes(currentDate.getMinutes() - currentDate.getTimezoneOffset());
 
-const appVersion = packageJson.version;
 const basePath = import.meta.env.BASE_URL ?? '';
 ---
 
@@ -48,13 +66,12 @@ const basePath = import.meta.env.BASE_URL ?? '';
     <link rel="canonical" href={Astro.url} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {
-      availableLangs.map((privateLange) => {
-        const pathnameWithNoLanguage = pathname.replace(`/${lang}`, '');
+      availableLangs.map((privateLang) => {
         return (
           <link
             rel="alternate"
-            hreflang={privateLange.shortname}
-            href={`/${privateLange.shortname}/${pathnameWithNoLanguage}`}
+            hreflang={privateLang.shortname}
+            href={`/${privateLang.shortname}`}
           />
         );
       })

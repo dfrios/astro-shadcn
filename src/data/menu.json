@@ -1,0 +1,51 @@
+[
+  {
+    "LABEL": {
+      "es": "Inicio",
+      "en": "Home"
+    },
+    "DESCRIPTION": {
+      "es": "",
+      "en": ""
+    },
+    "submenus": [],
+    "HREF": {
+      "es": "/",
+      "en": "/"
+    },
+    "target": "",
+    "id": "home"
+  },
+  {
+    "LABEL": {
+      "es": "Item 2",
+      "en": "Item 2"
+    },
+    "DESCRIPTION": {
+      "es": "",
+      "en": ""
+    },
+    "submenus": [
+      {
+        "LABEL": {
+          "es": "Subitem 2.1",
+          "en": "Subitem 2.1"
+        },
+        "DESCRIPTION": {
+          "es": "",
+          "en": ""
+        },
+        "HREF": {
+          "es": "/item-2-1",
+          "en": "/item-2-1"
+        },
+        "target": "",
+        "icon": "",
+        "id": ""
+      }
+    ],
+    "HREF": { "es": "", "en": "" },
+    "target": "",
+    "id": "item-2"
+  }
+]
