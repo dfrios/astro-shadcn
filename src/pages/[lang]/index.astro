@@ -1,30 +1,29 @@
 ---
-import type { GetStaticPaths } from "astro";
-import type { Lang, Langs, LangParams } from "@interfaces/lang";
+import type { GetStaticPaths } from 'astro';
+import type { Lang, Langs, LangParams } from '@interfaces/lang';
 
-import langsJson from "@data/langs.json";
-import labelsIndex from "@lang/index.json";
+import langsJson from '@data/langs.json';
+import labelsIndex from '@lang/index.json';
 
-import MainLayout from "@layouts/MainLayout.astro";
-
+import MainLayout from '@layouts/MainLayout.astro';
 
 export const getStaticPaths = (() => {
-  const langs : Array<Lang> = langsJson as Array<Lang>;
-  
-  const params : Array<LangParams> = [];
-  langs.map(lang => {
+  const langs: Array<Lang> = langsJson as Array<Lang>;
+
+  const params: Array<LangParams> = [];
+  langs.map((lang) => {
     params.push({
       params: {
-        lang: lang.shortname
-      }
+        lang: lang.shortname,
+      },
     });
-  })
+  });
 
   return params;
 }) satisfies GetStaticPaths;
 
 const { lang } = Astro.params;
-const internalLang : Langs = lang as Langs;
+const internalLang: Langs = lang as Langs;
 ---
 
 <MainLayout
@@ -33,6 +32,7 @@ const internalLang : Langs = lang as Langs;
   description={labelsIndex.PAGE_DESCRIPTION[internalLang]}
   opengraphImage="home.jpg"
   pathname={Astro.url.pathname}
+  currentMenu="home"
 >
   <h1>index {internalLang}</h1>
 </MainLayout>

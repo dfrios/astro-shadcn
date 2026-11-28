@@ -1,21 +1,7 @@
 import type { Langs } from '@interfaces/lang';
 import type { Icons } from '@interfaces/icons';
 
-export type MenuID =
-  | 'home'
-  | 'suites'
-  | 'suites-standard'
-  | 'suites-superior'
-  | 'suites-deluxe'
-  | 'suites-elite'
-  | 'amenities'
-  | 'amenities-gym'
-  | 'amenities-coworking'
-  | 'amenities-wellness-zone'
-  | 'amenities-gastropub'
-  | 'amenities-spa-zone'
-  | 'blog'
-  | 'contact';
+export type MenuID = 'home' | 'item-2-1' | 'item-2';
 
 export interface SubmenuItem {
   LABEL: Record<Langs, string>;
