@@ -1,0 +1,57 @@
+---
+import type { Langs } from '@interfaces/lang';
+
+interface Props {
+  lang: Langs;
+}
+
+const { lang } = Astro.props;
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'hotel',
+    name: 'HOTEL NAME',
+    url: 'https://HOTELNAME.com/',
+    description: lang === 'es' ? 'SPANISH DESCRIPTION' : 'ENGLISH DESCRIPTION',
+    telephone: '+57 300 123 456',
+    priceRange: '$$$',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'ADDRESS',
+      addressLocality: 'NEIGHBORHOOD',
+      addressRegion: 'CITY',
+      addressCountry: 'CO',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 6.23691,
+      longitude: -75.5924551,
+    },
+    openingHours: 'Mo-Su',
+    image: [
+      'https://lh3.googleusercontent.com/gps-cs-s/APNQkAHKapZRZ_2rDbDvqRtALuU-Zt0nYi7pWXW6RbmUPEhXLjMKIh2JMkP9HJrG21KKNgMMrYP1K5BBKj_7co_1GsN7al3RKV74bUO-ySz7bFdAcSTmCK82SvP-ekELy00o4DeLzYL12tXVLVM=s3072-v1',
+    ],
+  })}
+/>
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify([
+    {
+      '@context': 'https://schema.org/',
+      '@type': 'Product',
+      name: 'PRODUCT 1',
+      description: lang === 'es' ? 'SPANISH DESCRIPTION' : 'ENGLISH DESCRIPTION',
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: 4.8,
+        reviewCount: 170,
+      },
+    },
+  ])}
+/>

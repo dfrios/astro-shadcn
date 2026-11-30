@@ -1,34 +1,38 @@
 ---
+import type { Lang } from '@interfaces/lang';
+
 import OpenGraph from '@/components/base/OpenGraph.astro';
 
 import labelsIndex from '@lang/index.json';
 import labelsGeneral from '@lang/general.json';
 import packageJson from '../../package.json';
-import availableLangs from '@data/langs.json';
+import availableLangsJson from '@data/langs.json';
+import OrganizationJson from '@components/base/OrganizationJson.astro';
+
+const availableLangs = availableLangsJson as Array<Lang>;
 
 const currentDate = new Date();
 currentDate.setMinutes(currentDate.getMinutes() - currentDate.getTimezoneOffset());
 
 const lang = 'es';
 const appVersion = packageJson.version;
-const basePath = import.meta.env.BASE_URL ?? '';
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href={`${basePath.slice(1)}/favicon.png`} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content={labelsIndex.PAGE_DESCRIPTION[lang]} />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content="Mosketeros Group" />
     <meta name="copyright" content={labelsGeneral.COPYRIGHT[lang]} />
-    <meta name="robots" content="index, follow" />
     <meta name="lastbuild" content={currentDate.toISOString().slice(0, 16)} />
     <meta name="version" content={appVersion} />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href={Astro.url} />
-    <link rel="sitemap" href=`${import.meta.env.BASE_URL}/sitemap-index.xml` />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     {
       availableLangs.map((privateLange) => {
         return (
@@ -41,6 +45,7 @@ const basePath = import.meta.env.BASE_URL ?? '';
       })
     }
     <title>{labelsIndex.PAGE_TITLE[lang]}</title>
+
     <OpenGraph
       lang={lang}
       title={labelsIndex.PAGE_TITLE[lang]}
@@ -48,12 +53,12 @@ const basePath = import.meta.env.BASE_URL ?? '';
       opengraphImage="home.jpg"
     />
 
+    <OrganizationJson lang={lang} />
+
     <script>
       const locale = new Intl.Locale(navigator.language);
       const targetUrl = new URL(
-        locale.language === 'es'
-          ? `${window.location.origin}/es/`
-          : `${window.location.origin}/en/`,
+        locale.language === 'es' ? `${window.location.origin}/es/` : `${window.location.origin}/en/`
       );
 
       const currentUrl = new URL(window.location.href);
