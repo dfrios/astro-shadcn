@@ -3,11 +3,14 @@ import type { Langs, Lang } from '@interfaces/lang';
 import type { MenuID, MenuItem, SubmenuItem } from '@interfaces/menu';
 
 import { Font } from 'astro:assets';
+import { FloatingWhatsApp } from '@widgets/FloatingWhatsApp';
+import { getOptimizedImage } from '@/utils/images';
 
 import '@/styles/global.css';
 
 import packageJson from '../../package.json';
-import labelGeneral from '@lang/general.json';
+import labelsGeneral from '@lang/general.json';
+
 import availableLangsJson from '@data/langs.json';
 import menuJson from '@data/menu.json';
 
@@ -47,7 +50,10 @@ const appVersion = packageJson.version;
 const currentDate = new Date();
 currentDate.setMinutes(currentDate.getMinutes() - currentDate.getTimezoneOffset());
 
-const basePath = import.meta.env.BASE_URL ?? '';
+const imagesRootPath = '/src/assets';
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/*.{jpeg,jpg,png,gif,webp}'
+);
 ---
 
 <!doctype html>
@@ -55,15 +61,15 @@ const basePath = import.meta.env.BASE_URL ?? '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href={`${basePath.slice(1)}/favicon.png`} />
+    <link rel="icon" type="image/png" href={`${Astro.site?.href}/favicon.png`} />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content="Mosketeros Group" />
-    <meta name="copyright" content={labelGeneral.COPYRIGHT[lang]} />
-    <meta name="robots" content="index, follow" />
+    <meta name="copyright" content={labelsGeneral.COPYRIGHT[lang]} />
     <meta name="lastbuild" content={currentDate.toISOString().slice(0, 16)} />
-    <meta name="version" content={appVersion} />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href={Astro.url} />
+    <meta name="version" content={appVersion} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {
       availableLangs.map((privateLang) => {
@@ -100,5 +106,39 @@ const basePath = import.meta.env.BASE_URL ?? '';
     <MetaPixelBody />
 
     <slot />
+
+    <FloatingWhatsApp
+      phoneNumber="PHONE_NUMBBER"
+      accountName="WHATSAPP_ACCOUNT_NAME"
+      avatar={await getOptimizedImage(images, imagesRootPath, 'avatar_whatsapp.png')}
+      statusMessage="STATUS_MESSAGE"
+      chatMessage="WELCOME_MESSAGE"
+      darkMode={false}
+      allowClickAway={true}
+      allowEsc={true}
+      notification={true}
+      notificationSound={true}
+      buttonClassName="bottom-28!"
+      chatboxClassName="bottom-48!"
+      client:idle
+    />
+    <script>
+      const openChat = () => {
+        document.querySelector<HTMLElement>('.floating-whatsapp-button')?.click();
+      };
+
+      const island = Array.from(document.querySelectorAll('astro-island')).find((el) =>
+        el.getAttribute('component-url')?.includes('FloatingWhatsApp')
+      );
+
+      window.setTimeout(() => {
+        if (!island) return;
+        if (island.hasAttribute('ssr')) {
+          island.addEventListener('astro:hydrate', openChat, { once: true });
+        } else {
+          openChat();
+        }
+      }, 10000);
+    </script>
   </body>
 </html>

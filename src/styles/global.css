@@ -1,8 +1,8 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-@plugin "tailwind-clamp";
+@plugin 'tailwind-clamp';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -32,13 +32,13 @@
   --text-sm--line-height: 1.125rem;
   --text-base: 1rem;
   --text-base--line-height: 1.25rem;
-  --text-md:1.25rem;
+  --text-md: 1.25rem;
   --text-md--line-height: 1.5rem;
-  --text-lg:1.5rem;
+  --text-lg: 1.5rem;
   --text-lg--line-height: 1.75rem;
-  --text-xl:1.75rem;
+  --text-xl: 1.75rem;
   --text-xl--line-height: 2rem;
-  --text-2xl:2rem;
+  --text-2xl: 2rem;
   --text-2xl--line-height: 2.25rem;
 
   --drop-shadow-my-shadow: 0 0 6px oklch(50% 0 0);
@@ -90,7 +90,7 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  
+
   --color-overlay: var(--overlay);
 }
 
@@ -198,17 +198,12 @@
 
 @layer components {
   .box-container {
-    @apply
-      max-w-[85%]
-      mx-auto
-      desktop-1:w-[80%]
-      desktop-1:max-w-341.5
-      desktop-1:mx-auto
+    @apply desktop-1:w-[80%] desktop-1:max-w-341.5 desktop-1:mx-auto mx-auto max-w-[85%];
   }
 }
 
-@source "../components/";
-@source "../widgets/";
+@source '../components/';
+@source '../widgets/';
 
 .box-shadow {
   filter: drop-shadow(0 0 0.25rem #afaead);
@@ -222,13 +217,14 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 /* Firefox */
-input[type=number] {
+input[type='number'] {
   -moz-appearance: textfield;
   appearance: textfield;
 }
 
 @keyframes wobble {
-  0%, 50% {
+  0%,
+  50% {
     transform: translateX(0%);
     transform-origin: 50% 50%;
   }
@@ -250,23 +246,32 @@ input[type=number] {
 }
 
 @keyframes kenburns-left {
-  0% { 
+  0% {
     transform: scale(1) translate(0, 0);
     transform-origin: 16% 50%;
   }
-  100% { 
+  100% {
     transform: scale(2) translate(-20px, 15px);
     transform-origin: left;
   }
 }
 
 @keyframes kenburns-right-invert {
-  0% { 
+  0% {
     transform: scale(2) translate(0, 0);
     transform-origin: left;
   }
-  100% { 
+  100% {
     transform: scale(1) translate(0, 0);
     transform-origin: 16% 50%;
   }
+}
+
+/* FloatingWhatsApp injects its CSS at runtime when the island hydrates.
+   Hide the unstyled SSR markup until then to avoid a flash of broken content. */
+astro-island[ssr] .floating-whatsapp {
+  visibility: hidden;
+}
+.styles-module_statusSubtitle__esavW {
+  @apply leading-4;
 }

@@ -17,6 +17,7 @@
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/ts-plugin": "1.11.0",
     "@base-ui/react": "^1.9.0",
+    "@digicroz/react-floating-whatsapp": "^1.0.2",
     "@mosketerosgroup/mosketeros-ui": "^1.4.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "7.4.13",
@@ -26,7 +27,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "vite-plugin-svgr": "^5.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

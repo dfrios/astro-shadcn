@@ -2,13 +2,10 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
-// import relativeLinks from "astro-relative-links";
+import svgr from 'vite-plugin-svgr';
 
 // https://docs.astro.build/en/guides/integrations-guide/sitemap/
 import sitemap from '@astrojs/sitemap';
-
-// https://jsr.io/@jonasgeiler/astro-show-tailwindcss-breakpoint
-// import showTailwindCSSBreakpoint from "astro-show-tailwindcss-breakpoint";
 
 /** @type {import('astro').AstroIntegration} */
 const devOnlyRoutes = {
@@ -23,43 +20,23 @@ const devOnlyRoutes = {
 
 // https://astro.build/config
 export default defineConfig({
-  experimental: {
-    // svgOptimizer: svgoOptimizer({
-    //   plugins: ['preset-default', { name: 'removeViewBox' }],
-    // }),
-  },
-  // security: { csp: true },
-
   integrations: [
     devOnlyRoutes,
     react({
       experimentalReactChildren: true,
     }),
-    // relativeLinks(),
-    // showTailwindCSSBreakpoint({
-    //   breakpoints: {
-    //     "m2": "389px",
-    //     "t": "809px",
-    //     "d1": "1365px",
-    //     "d2": "1535px",
-    //     "d3": "1919px",
-    //   },
-    // }),
     sitemap({
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date(),
-      filter: (page) =>
-        page !== 'https://DOMAIN/es/404/' &&
-        page !== 'https://DOMAIN/en/404/' &&
-        page !== 'https://DOMAIN/test/',
+      filter: (page) => page !== 'https://DOMAIN/es/404/' && page !== 'https://DOMAIN/en/404/',
     }),
   ],
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [svgr(), tailwindcss()],
     optimizeDeps: {
-      include: ['astro/toolbar'],
+      include: ['astro/toolbar', '@digicroz/react-floating-whatsapp'],
     },
   },
 
